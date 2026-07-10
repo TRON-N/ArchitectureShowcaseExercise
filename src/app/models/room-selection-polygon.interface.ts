@@ -14,16 +14,16 @@ export interface RoomSelectionPolygonPercentageCoordinate {
 
   /**
    * The percentage coordinate x value, derived by taking the actual pixel x value and 
-   * dividing it by the total width of the floor plan image. This should always be a value
-   * between 0 and 100 inclusive.
+   * dividing it by the total width of the floor plan image and multiplying by 100. 
+   * This should always be a value between 0 and 100 inclusive.
    * @property {number}
    */
   percentageX: number,
 
   /**
    * The percentage coordinate y value, derived by taking the actual pixel y value and 
-   * dividing it by the total height of the floor plan image. This should always be a value
-   * between 0 and 100 inclusive.
+   * dividing it by the total height of the floor plan image and multiplying by 100.
+   * This should always be a value between 0 and 100 inclusive.
    * @property {number}
    */
   percentageY: number
