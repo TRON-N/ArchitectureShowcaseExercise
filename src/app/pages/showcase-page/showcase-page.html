@@ -1,1 +1,13 @@
-<p>showcase-page works!</p>
+<app-floor-plan-navigation
+  floorPlanImage="floorPlan.jpg"
+  [roomSelectionPolygonArray]="roomSelectionPolygonArray"
+  (roomSelected)="onRoomSelect($event)"
+></app-floor-plan-navigation>
+
+@if (activeRoom) {
+  <app-room-info-display
+    [roomName]="activeRoom.name"
+    [roomDescription]="activeRoom.description"
+    [roomImageArray]="activeRoom.imageArray"
+  ></app-room-info-display>
+}

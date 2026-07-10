@@ -1,1 +1,20 @@
-<p>floor-plan-navigation works!</p>
+<div class="floor-plan">
+    <img [src]="floorPlanImage" alt="Floor plan">
+
+    <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        area-hidden="true"
+    >
+        @for (selectionPolygon of roomSelectionPolygonArray; track selectionPolygon.roomId) {
+            <polygon
+                [attr.points]="getPointsString(selectionPolygon.points)"
+                (click)="onRoomClick(selectionPolygon.roomId)"
+                (keydown.enter)="onRoomClick(selectionPolygon.roomId)"
+                tabindex="0"
+                role="button"
+                [attr.aria-label]="'Select room ' + selectionPolygon.roomId"
+            />
+        }
+    </svg>
+</div>

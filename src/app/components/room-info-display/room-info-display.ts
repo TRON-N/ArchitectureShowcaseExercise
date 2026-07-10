@@ -9,6 +9,6 @@ import { ImageCarousel } from '../image-carousel/image-carousel';
 })
 export class RoomInfoDisplay {
   @Input({ required: true }) roomImageArray!: string[];
-  @Input({required: true}) roomDescription!: string;
-  @Input({required: true}) roomName!: string;
+  @Input({ required: true }) roomDescription!: string;
+  @Input({ required: true }) roomName!: string;
 }
