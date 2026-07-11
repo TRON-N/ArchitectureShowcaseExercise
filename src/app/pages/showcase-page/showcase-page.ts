@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap/modal';
 import { RoomInfoDisplay } from '../../components/room-info-display/room-info-display';
 import { FloorPlanNavigation } from '../../components/floor-plan-navigation/floor-plan-navigation';
 import { RoomSelectionPolygonInterface } from '../../models/room-selection-polygon.interface';
@@ -6,14 +7,19 @@ import { RoomInterface } from '../../models/room.interface';
 import { PropertyOverviewDisplay } from '../../components/property-overview-display/property-overview-display';
 import { PropertyInterface } from '../../models/property.interface';
 import { PaymentTypeEnum } from '../../enums/payment-type-enum';
+import { RoomNavigationList } from '../../components/room-navigation-list/room-navigation-list';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-showcase-page',
-  imports: [RoomInfoDisplay, FloorPlanNavigation, PropertyOverviewDisplay],
+  imports: [RoomInfoDisplay, FloorPlanNavigation, PropertyOverviewDisplay, RoomNavigationList],
   templateUrl: './showcase-page.html',
   styleUrl: './showcase-page.scss',
 })
 export class ShowcasePage {
+  private readonly modalService = inject(NgbModal);
+  private readonly roomModal = viewChild.required<TemplateRef<unknown>>('roomModal');
+
   roomSelectionPolygonArray: RoomSelectionPolygonInterface[];
   roomArray: RoomInterface[];
   activeRoom: RoomInterface | undefined;
@@ -100,5 +106,24 @@ export class ShowcasePage {
 
   onRoomSelect(roomId: string): void {
     this.activeRoom = this.roomArray.find((room) => room.id === roomId);
+
+    if (!this.activeRoom) {
+      return;
+    }
+
+    if (!this.modalService.hasOpenModals()) {
+      const openModal = this.modalService.open(this.roomModal(), {
+        size: 'lg',
+        centered: true,
+        scrollable: true,
+        fullscreen: 'md',
+        ariaLabelledBy: 'room-modal-title',
+        animation: false,
+      });
+
+      openModal.hidden.pipe(take(1)).subscribe((_) => {
+        this.activeRoom = undefined;
+      });
+    }
   }
 }

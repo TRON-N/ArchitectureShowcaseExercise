@@ -1,15 +1,45 @@
-<app-property-overview-display [property]="propertyToShowcase"></app-property-overview-display>
+<div class="py-3 py-lg-4">
+  <section class="mb-4 mb-lg-5">
+    <app-property-overview-display [property]="propertyToShowcase"></app-property-overview-display>
+  </section>
 
-<app-floor-plan-navigation
-  floorPlanImage="floorPlan.jpg"
-  [roomSelectionPolygonArray]="roomSelectionPolygonArray"
-  (roomSelected)="onRoomSelect($event)"
-></app-floor-plan-navigation>
+  <section>
+    <h2 class="h4 mb-3">Explore the property</h2>
+    <p class="text-body-secondary mb-3">
+      Click on the floor plan to view details about each room, or use the room menu.
+    </p>
+    <div class="row g-3 g-lg-4">
+      <div class="col-12 col-lg-8">
+        <app-floor-plan-navigation
+          floorPlanImage="floorPlan.jpg"
+          [roomSelectionPolygonArray]="roomSelectionPolygonArray"
+          [selectedRoomId]="activeRoom?.id ?? null"
+          (roomSelected)="onRoomSelect($event)"
+        ></app-floor-plan-navigation>
+      </div>
+      <div class="col-12 col-lg-4">
+        <app-room-navigation-list
+          [rooms]="roomArray"
+          [selectedRoomId]="activeRoom?.id ?? null"
+          (roomSelected)="onRoomSelect($event)"
+        ></app-room-navigation-list>
+      </div>
+    </div>
+  </section>
+</div>
 
-@if (activeRoom) {
-  <app-room-info-display
-    [roomName]="activeRoom.name"
-    [roomDescription]="activeRoom.description"
-    [roomImageArray]="activeRoom.imageArray"
-  ></app-room-info-display>
-}
+<ng-template #roomModal let-modal>
+  <div class="modal-header">
+    <h2 class="modal-title fs-5" id="room-modal-title">{{ activeRoom?.name }}</h2>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.close()"></button>
+  </div>
+  <div class="modal-body">
+    @if (activeRoom) {
+      <app-room-info-display
+        [roomName]="activeRoom.name"
+        [roomDescription]="activeRoom.description"
+        [roomImageArray]="activeRoom.imageArray"
+      ></app-room-info-display>
+    }
+  </div>
+</ng-template>

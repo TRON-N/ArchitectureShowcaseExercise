@@ -1,5 +1,8 @@
-<div>
-  <app-image-carousel [imageArray]="roomImageArray"></app-image-carousel>
-  <h1>{{ roomName }}</h1>
-  <h2>{{ roomDescription }}</h2>
+<div class="row g-3">
+  <div class="col-12 col-md-7">
+    <app-image-carousel [imageArray]="roomImageArray"></app-image-carousel>
+  </div>
+  <div class="col-12 col-md-5">
+    <p class="mb-0">{{ roomDescription }}</p>
+  </div>
 </div>
