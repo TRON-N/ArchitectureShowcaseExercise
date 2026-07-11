@@ -3,10 +3,13 @@ import { RoomInfoDisplay } from '../../components/room-info-display/room-info-di
 import { FloorPlanNavigation } from '../../components/floor-plan-navigation/floor-plan-navigation';
 import { RoomSelectionPolygonInterface } from '../../models/room-selection-polygon.interface';
 import { RoomInterface } from '../../models/room.interface';
+import { PropertyOverviewDisplay } from '../../components/property-overview-display/property-overview-display';
+import { PropertyInterface } from '../../models/property.interface';
+import { PaymentTypeEnum } from '../../enums/payment-type-enum';
 
 @Component({
   selector: 'app-showcase-page',
-  imports: [RoomInfoDisplay, FloorPlanNavigation],
+  imports: [RoomInfoDisplay, FloorPlanNavigation, PropertyOverviewDisplay],
   templateUrl: './showcase-page.html',
   styleUrl: './showcase-page.scss',
 })
@@ -14,10 +17,38 @@ export class ShowcasePage {
   roomSelectionPolygonArray: RoomSelectionPolygonInterface[];
   roomArray: RoomInterface[];
   activeRoom: RoomInterface | undefined;
+  propertyToShowcase: PropertyInterface;
 
   constructor() {
     const floorPlanWidth = 800;
     const floorPlanHeight = 624;
+
+    this.roomArray = [];
+    this.roomArray.push({
+      id: 'kitchen',
+      name: 'Kitchen',
+      description: 'This is a nice kitchen, highly recommended for use in food preparation',
+      imageArray: ['kitchen.jpg'],
+    });
+
+    this.propertyToShowcase = {
+      title: '1 Bedroom Apartment in Leeuwarden',
+      address: 'Nijlânsdyk 73-Nijlânstate, 8931 EP Leeuwarden, Netherlands',
+      description:
+        'Do you want to live independently for as long as possible, with maximum control over your life? And do you want to fully enjoy meeting your children, grandchildren, friends and like-minded people? Then Nijlânstate is the ideal next step for you.',
+      price: 600,
+      paymentType: PaymentTypeEnum.MONTHLY_RENTAL,
+      roomArray: this.roomArray,
+      imageArray: [
+        'buildingFront.jpg',
+        'balcony-2.jpg',
+        'bathroom.jpg',
+        'bedroom.jpg',
+        'kitchen.jpg',
+        'entrance.jpg',
+        'utilityCloset.jpg',
+      ],
+    };
 
     this.roomSelectionPolygonArray = [];
     this.roomSelectionPolygonArray.push({
@@ -65,17 +96,9 @@ export class ShowcasePage {
         },
       ],
     });
-
-    this.roomArray = [];
-    this.roomArray.push({
-      id: 'kitchen',
-      name: 'Kitchen',
-      description: 'This is a nice kitchen, highly recommended for use in food preparation',
-      imageArray: ['kitchen.jpg'],
-    });
   }
 
-  onRoomSelect(roomId: string) {
-    this.activeRoom = this.roomArray.find((room) => (room.id === roomId));
+  onRoomSelect(roomId: string): void {
+    this.activeRoom = this.roomArray.find((room) => room.id === roomId);
   }
 }
