@@ -1,1 +1,47 @@
-<p>room-navigation-list works!</p>
+<div class="card">
+  <div class="card-header d-none d-lg-block">
+    <h2 class="h5 mb-0">Rooms</h2>
+  </div>
+
+  <div class="card-body">
+    <button
+      type="button"
+      class="btn btn-outline-primary w-100 d-lg-none mb-0"
+      (click)="toggleRooms()"
+      [attr.aria-expanded]="!roomsCollapsed"
+      aria-controls="room-navigation-collapse"
+    >
+      {{ roomsCollapsed ? 'Show rooms' : 'Hide rooms' }}
+      <span class="badge text-bg-secondary ms-2">{{ rooms.length }}</span>
+    </button>
+
+    <div class="d-none d-lg-block">
+      <ng-container *ngTemplateOutlet="roomList"></ng-container>
+    </div>
+
+    <div
+      id="room-navigation-collapse"
+      class="d-lg-none"
+      [ngbCollapse]="roomsCollapsed"
+    >
+      <div class="pt-3">
+        <ng-container *ngTemplateOutlet="roomList"></ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #roomList>
+  <div class="list-group list-group-flush">
+    @for (room of rooms; track room.id) {
+      <button
+        type="button"
+        class="list-group-item list-group-item-action"
+        [class.active]="room.id === selectedRoomId"
+        (click)="onRoomClick(room.id)"
+      >
+        {{ room.name }}
+      </button>
+    }
+  </div>
+</ng-template>
