@@ -20,10 +20,60 @@
   },
   "roomArray": [
     {
+      "id": "entranceWay",
+      "name": "Entrance Way",
+      "description": "This is a top tier place to enter this property from, much better than through a window or via the balcony.",
+      "imageArray": ["entrance.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 76, "pixelY": 287 },
+        { "sequence": 1, "pixelX": 222, "pixelY": 287 },
+        { "sequence": 2, "pixelX": 222, "pixelY": 389 },
+        { "sequence": 3, "pixelX": 76, "pixelY": 389 }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "description": "There is no better place to put a bed, than in this room. A prime location for activities such as sleeping and napping. Occasionally used as a place to read books or scroll on social media.",
+      "imageArray": ["bedroom.jpg", "bedroom-2.jpg", "bedroom-3.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 232, "pixelY": 42 },
+        { "sequence": 1, "pixelX": 646, "pixelY": 42 },
+        { "sequence": 2, "pixelX": 646, "pixelY": 264 },
+        { "sequence": 3, "pixelX": 232, "pixelY": 264 }
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": "Balcony",
+      "description": "An incredibly underrated part of this property is the balcony. Here you can drink tea and make friends with the local owls.",
+      "imageArray": ["balcony.jpg", "balcony-2.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 673, "pixelY": 42 },
+        { "sequence": 1, "pixelX": 766, "pixelY": 42 },
+        { "sequence": 2, "pixelX": 766, "pixelY": 264 },
+        { "sequence": 3, "pixelX": 673, "pixelY": 264 }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom",
+      "description": "If you ever need to get clean, this is the place to be. It is fully equipped with a shower, toilet and sink.",
+      "imageArray": ["bathroom.jpg", "bathroom-2.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 76, "pixelY": 42 },
+        { "sequence": 1, "pixelX": 222, "pixelY": 42 },
+        { "sequence": 2, "pixelX": 222, "pixelY": 264 },
+        { "sequence": 3, "pixelX": 119, "pixelY": 264 },
+        { "sequence": 4, "pixelX": 120, "pixelY": 184 },
+        { "sequence": 5, "pixelX": 76, "pixelY": 184 }
+      ]
+    },
+    {
       "id": "kitchen",
       "name": "Kitchen",
-      "description": "This is a nice kitchen, highly recommended for use in food preparation",
-      "imageArray": ["kitchen.jpg"],
+      "description": "This is a nice kitchen, highly recommended for use in food preparation.",
+      "imageArray": ["kitchen.jpg", "kitchen-2.jpg"],
       "floorPlanAreaPixelCoordinateArray": [
         { "sequence": 0, "pixelX": 116, "pixelY": 400 },
         { "sequence": 1, "pixelX": 223, "pixelY": 400 },
@@ -33,6 +83,30 @@
         { "sequence": 5, "pixelX": 76, "pixelY": 580 },
         { "sequence": 6, "pixelX": 76, "pixelY": 508 },
         { "sequence": 7, "pixelX": 116, "pixelY": 508 }
+      ]
+    },
+    {
+      "id": "livingRoom",
+      "name": "Living Room",
+      "description": "This is a spacious living room, ideal for living in and quite clearly a space for relaxation.",
+      "imageArray": ["livingRoom.jpg", "livingRoom-2.jpg", "livingRoom-3.jpg", "livingRoom-4.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 232, "pixelY": 286 },
+        { "sequence": 1, "pixelX": 766, "pixelY": 286 },
+        { "sequence": 2, "pixelX": 766, "pixelY": 580 },
+        { "sequence": 3, "pixelX": 232, "pixelY": 580 }
+      ]
+    },
+    {
+      "id": "utilityRoom",
+      "name": "Utility Room",
+      "description": "This room can be quite handy for storing any handy utility items.",
+      "imageArray": ["utilityCloset.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 76, "pixelY": 400 },
+        { "sequence": 1, "pixelX": 103, "pixelY": 400 },
+        { "sequence": 2, "pixelX": 103, "pixelY": 496 },
+        { "sequence": 3, "pixelX": 76, "pixelY": 496 }
       ]
     }
   ]
