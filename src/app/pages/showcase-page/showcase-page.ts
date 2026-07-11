@@ -1,4 +1,4 @@
-import { Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { Component, inject, signal, TemplateRef, viewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap/modal';
 import { RoomInfoDisplay } from '../../components/room-info-display/room-info-display';
 import { FloorPlanNavigation } from '../../components/floor-plan-navigation/floor-plan-navigation';
@@ -6,7 +6,7 @@ import { RoomInterface } from '../../models/room.interface';
 import { PropertyOverviewDisplay } from '../../components/property-overview-display/property-overview-display';
 import { PropertyInterface } from '../../models/property.interface';
 import { RoomNavigationList } from '../../components/room-navigation-list/room-navigation-list';
-import { take } from 'rxjs';
+import { merge, take } from 'rxjs';
 import propertyData from '../../../assets/data/property.json';
 
 @Component({
@@ -20,14 +20,14 @@ export class ShowcasePage {
   private readonly roomModal = viewChild.required<TemplateRef<unknown>>('roomModal');
 
   propertyToShowcase: PropertyInterface = propertyData as PropertyInterface;
-  activeRoom: RoomInterface | undefined;
+  activeRoom = signal<RoomInterface | undefined>(undefined);
 
   get roomArray(): RoomInterface[] {
     return this.propertyToShowcase.roomArray;
   }
 
   onRoomSelect(roomId: string): void {
-    this.activeRoom = this.roomArray.find((room) => room.id === roomId);
+    this.activeRoom.set(this.roomArray.find((room) => room.id === roomId));
 
     if (!this.activeRoom) {
       return;
@@ -42,9 +42,9 @@ export class ShowcasePage {
         ariaLabelledBy: 'room-modal-title',
         animation: false,
       });
-
+      
       openModal.hidden.pipe(take(1)).subscribe((_) => {
-        this.activeRoom = undefined;
+        this.activeRoom.set(undefined);
       });
     }
   }

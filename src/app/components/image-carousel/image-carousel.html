@@ -1,6 +1,6 @@
 <div class="card">
   <div class="card-img-top">
-    <ngb-carousel #carousel [interval]="0" [showNavigationArrows]="true">
+    <ngb-carousel #carousel [interval]="0" [showNavigationArrows]="imageArray.length > 1">
       @for (img of imageArray; track img; let i = $index) {
         <ng-template ngbSlide>
           <img class="img-fluid" [src]="img" [alt]="img" />
@@ -8,5 +8,7 @@
       }
     </ngb-carousel>
   </div>
-  <div class="card-footer text-body-secondary">{{ imageArray.length }} Images</div>
+  <div class="card-footer text-body-secondary">
+    {{ imageArray.length }} {{ imageArray.length === 1 ? 'Image' : 'Images' }}
+  </div>
 </div>

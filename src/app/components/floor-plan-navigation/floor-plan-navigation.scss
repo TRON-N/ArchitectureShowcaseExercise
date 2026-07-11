@@ -1,3 +1,9 @@
+@property --hotspot-pulse {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .floor-plan {
   position: relative;
   display: block;
@@ -15,48 +21,51 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  animation: hotspot-pulse-var 2.5s ease-in-out infinite;
+}
+
+@keyframes hotspot-pulse-var {
+  0%,
+  100% {
+    --hotspot-pulse: 0;
+  }
+  50% {
+    --hotspot-pulse: 1;
+  }
 }
 
 .floor-plan polygon {
-  fill: color-mix(in srgb, var(--bs-primary) 12%, transparent);
-  stroke: var(--bs-primary);
+  fill: color-mix(in srgb, var(--bs-primary) calc(var(--hotspot-pulse) * 30%), transparent);
+  stroke: color-mix(in srgb, var(--bs-primary) calc(var(--hotspot-pulse) * 90%), transparent);
   stroke-width: 0.4;
   stroke-dasharray: 1.2 0.8;
   stroke-linejoin: round;
   cursor: pointer;
-  filter: drop-shadow(0 0 0.35px rgba(0, 0, 0, 0.35));
-  transition:
-    fill 0.15s ease,
-    stroke-width 0.15s ease,
-    opacity 0.15s ease;
-  animation: hotspot-pulse 2s ease-in-out infinite;
 }
+
 .floor-plan polygon:hover,
-.floor-plan polygon:focus-visible {
-  fill: color-mix(in srgb, var(--bs-primary) 28%, transparent);
+.floor-plan polygon:focus-visible   {
+  fill: color-mix(in srgb, var(--bs-primary) 35%, transparent);
+  stroke: var(--bs-primary);
   stroke-width: 0.55;
   outline: none;
   animation: none; /* stop pulsing while interacting */
 }
+
+.floor-plan polygon:focus {
+  outline: none; /* suppress default; visual style only via :focus-visible */
+}
+
 .floor-plan polygon.selected {
   fill: color-mix(in srgb, var(--bs-primary) 35%, transparent);
+  stroke: var(--bs-primary);
   stroke-dasharray: none;
   stroke-width: 0.55;
   animation: none; /* selected room stays calm */
 }
-@keyframes hotspot-pulse {
-  0%,
-  100% {
-    fill: color-mix(in srgb, var(--bs-primary) 10%, transparent);
-    stroke-opacity: 0.1;
-  }
-  50% {
-    fill: color-mix(in srgb, var(--bs-primary) 22%, transparent);
-    stroke-opacity: 1;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .floor-plan polygon {
+  .floor-plan svg {
     animation: none;
   }
 }

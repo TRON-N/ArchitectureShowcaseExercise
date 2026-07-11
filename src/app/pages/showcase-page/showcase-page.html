@@ -13,14 +13,14 @@
         <app-floor-plan-navigation
           [floorPlan]="propertyToShowcase.floorPlan"
           [roomArray]="roomArray"
-          [selectedRoomId]="activeRoom?.id ?? null"
+          [selectedRoomId]="activeRoom()?.id ?? null"
           (roomSelected)="onRoomSelect($event)"
         ></app-floor-plan-navigation>
       </div>
       <div class="col-12 col-lg-4">
         <app-room-navigation-list
           [roomArray]="roomArray"
-          [selectedRoomId]="activeRoom?.id ?? null"
+          [selectedRoomId]="activeRoom()?.id ?? null"
           (roomSelected)="onRoomSelect($event)"
         ></app-room-navigation-list>
       </div>
@@ -30,16 +30,14 @@
 
 <ng-template #roomModal let-modal>
   <div class="modal-header">
-    <h2 class="modal-title fs-5" id="room-modal-title">{{ activeRoom?.name }}</h2>
+    <h2 class="modal-title fs-5" id="room-modal-title">{{ activeRoom()!.name }}</h2>
     <button type="button" class="btn-close" aria-label="Close" (click)="modal.close()"></button>
   </div>
   <div class="modal-body">
-    @if (activeRoom) {
-      <app-room-info-display
-        [roomName]="activeRoom.name"
-        [roomDescription]="activeRoom.description"
-        [roomImageArray]="activeRoom.imageArray"
-      ></app-room-info-display>
-    }
+    <app-room-info-display
+      [roomName]="activeRoom.name"
+      [roomDescription]="activeRoom()!.description"
+      [roomImageArray]="activeRoom()!.imageArray"
+    ></app-room-info-display>
   </div>
 </ng-template>
