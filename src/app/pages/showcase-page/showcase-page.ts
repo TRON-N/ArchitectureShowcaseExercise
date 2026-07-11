@@ -76,6 +76,6 @@ export class ShowcasePage {
   }
 
   onRoomSelect(roomId: string) {
-    this.activeRoom = this.roomArray.find((room) => (room.id = roomId));
+    this.activeRoom = this.roomArray.find((room) => (room.id === roomId));
   }
 }
