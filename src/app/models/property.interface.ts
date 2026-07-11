@@ -1,4 +1,5 @@
 import { PaymentTypeEnum } from '../enums/payment-type-enum';
+import { FloorPlanInterface } from './floor-plan.interface';
 import { RoomInterface } from './room.interface';
 
 export interface PropertyInterface {
@@ -9,4 +10,5 @@ export interface PropertyInterface {
   description: string;
   imageArray: string[];
   roomArray: RoomInterface[];
+  floorPlan: FloorPlanInterface;
 }

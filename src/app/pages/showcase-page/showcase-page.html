@@ -11,15 +11,15 @@
     <div class="row g-3 g-lg-4">
       <div class="col-12 col-lg-8">
         <app-floor-plan-navigation
-          floorPlanImage="floorPlan.jpg"
-          [roomSelectionPolygonArray]="roomSelectionPolygonArray"
+          [floorPlan]="propertyToShowcase.floorPlan"
+          [roomArray]="roomArray"
           [selectedRoomId]="activeRoom?.id ?? null"
           (roomSelected)="onRoomSelect($event)"
         ></app-floor-plan-navigation>
       </div>
       <div class="col-12 col-lg-4">
         <app-room-navigation-list
-          [rooms]="roomArray"
+          [roomArray]="roomArray"
           [selectedRoomId]="activeRoom?.id ?? null"
           (roomSelected)="onRoomSelect($event)"
         ></app-room-navigation-list>

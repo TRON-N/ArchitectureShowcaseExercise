@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import {
-  RoomSelectionPolygonInterface,
-  RoomSelectionPolygonPercentageCoordinate,
-} from '../../models/room-selection-polygon.interface';
+import { FloorPlanInterface } from '../../models/floor-plan.interface';
+import { PercentageCoordinateInterface } from '../../models/percentage-coordinate.interface';
+import { RoomInterface } from '../../models/room.interface';
+import { RoomSelectionPolygonInterface } from '../../models/room-selection-polygon.interface';
+import { calculatePercentage } from '../../utilities/calculate-percentage';
 
 @Component({
   selector: 'app-floor-plan-navigation',
@@ -11,17 +12,28 @@ import {
   styleUrl: './floor-plan-navigation.scss',
 })
 export class FloorPlanNavigation {
-  @Input({ required: true }) floorPlanImage!: string;
-  @Input({ required: true }) roomSelectionPolygonArray!: RoomSelectionPolygonInterface[];
+  @Input({ required: true }) floorPlan!: FloorPlanInterface;
+  @Input({ required: true }) roomArray!: RoomInterface[];
   @Input() selectedRoomId: string | null = null;
 
   @Output() roomSelected = new EventEmitter<string>();
+
+  get roomSelectionPolygonArray(): RoomSelectionPolygonInterface[] {
+    return this.roomArray.map((room) => ({
+      roomId: room.id,
+      points: room.floorPlanAreaPixelCoordinateArray.map((pixel) => ({
+        sequence: pixel.sequence,
+        percentageX: calculatePercentage(pixel.pixelX, this.floorPlan.width),
+        percentageY: calculatePercentage(pixel.pixelY, this.floorPlan.height),
+      })),
+    }));
+  }
 
   onRoomClick(roomId: string): void {
     this.roomSelected.emit(roomId);
   }
 
-  getPointsString(pointArray: RoomSelectionPolygonPercentageCoordinate[]): string {
+  getPointsString(pointArray: PercentageCoordinateInterface[]): string {
     const orderedPoints = [...pointArray].sort(
       (leftPoint, rightPoint) => leftPoint.sequence - rightPoint.sequence,
     );

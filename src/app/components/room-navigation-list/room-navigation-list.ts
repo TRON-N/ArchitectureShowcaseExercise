@@ -10,7 +10,7 @@ import { RoomInterface } from '../../models/room.interface';
   styleUrl: './room-navigation-list.scss',
 })
 export class RoomNavigationList {
-  @Input({ required: true }) rooms!: RoomInterface[];
+  @Input({ required: true }) roomArray!: RoomInterface[];
   @Input() selectedRoomId: string | null = null;
 
   @Output() roomSelected = new EventEmitter<string>();

@@ -1,0 +1,39 @@
+{
+  "title": "1 Bedroom Apartment in Leeuwarden",
+  "address": "Nijlânsdyk 73-Nijlânstate, 8931 EP Leeuwarden, Netherlands",
+  "description": "Do you want to live independently for as long as possible, with maximum control over your life? And do you want to fully enjoy meeting your children, grandchildren, friends and like-minded people? Then Nijlânstate is the ideal next step for you.",
+  "price": 600,
+  "paymentType": 0,
+  "imageArray": [
+    "buildingFront.jpg",
+    "balcony-2.jpg",
+    "bathroom.jpg",
+    "bedroom.jpg",
+    "kitchen.jpg",
+    "entrance.jpg",
+    "utilityCloset.jpg"
+  ],
+  "floorPlan": {
+    "image": "floorPlan.jpg",
+    "width": 800,
+    "height": 624
+  },
+  "roomArray": [
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "description": "This is a nice kitchen, highly recommended for use in food preparation",
+      "imageArray": ["kitchen.jpg"],
+      "floorPlanAreaPixelCoordinateArray": [
+        { "sequence": 0, "pixelX": 116, "pixelY": 400 },
+        { "sequence": 1, "pixelX": 223, "pixelY": 400 },
+        { "sequence": 2, "pixelX": 223, "pixelY": 553 },
+        { "sequence": 3, "pixelX": 197, "pixelY": 553 },
+        { "sequence": 4, "pixelX": 197, "pixelY": 580 },
+        { "sequence": 5, "pixelX": 76, "pixelY": 580 },
+        { "sequence": 6, "pixelX": 76, "pixelY": 508 },
+        { "sequence": 7, "pixelX": 116, "pixelY": 508 }
+      ]
+    }
+  ]
+}

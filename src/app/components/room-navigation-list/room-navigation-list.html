@@ -12,7 +12,7 @@
       aria-controls="room-navigation-collapse"
     >
       {{ roomsCollapsed ? 'Show rooms' : 'Hide rooms' }}
-      <span class="badge text-bg-secondary ms-2">{{ rooms.length }}</span>
+      <span class="badge text-bg-secondary ms-2">{{ roomArray.length }}</span>
     </button>
 
     <div class="d-none d-lg-block">
@@ -33,7 +33,7 @@
 
 <ng-template #roomList>
   <div class="list-group list-group-flush">
-    @for (room of rooms; track room.id) {
+    @for (room of roomArray; track room.id) {
       <button
         type="button"
         class="list-group-item list-group-item-action"
