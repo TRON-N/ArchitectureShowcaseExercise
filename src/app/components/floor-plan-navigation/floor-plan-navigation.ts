@@ -3,7 +3,6 @@ import {
   RoomSelectionPolygonInterface,
   RoomSelectionPolygonPercentageCoordinate,
 } from '../../models/room-selection-polygon.interface';
-import { right } from '@popperjs/core';
 
 @Component({
   selector: 'app-floor-plan-navigation',
@@ -23,16 +22,12 @@ export class FloorPlanNavigation {
   }
 
   getPointsString(pointArray: RoomSelectionPolygonPercentageCoordinate[]): string {
-    pointArray.sort((leftPoint, rightPoint) => leftPoint.sequence - rightPoint.sequence);
-    let pointString = '';
-    for (const point of pointArray) {
-      pointString += `${point.percentageX},${point.percentageY}`;
-      // For every coordinate, except the last one, add a space after it to ensure a space separated 
-      // coordinate string in the form "x,y x,y x,y ..."
-      if (pointArray.indexOf(point) < pointArray.length - 1) {
-        pointString += ' ';
-      }
-    }
-    return pointString;
+    const orderedPoints = [...pointArray].sort(
+      (leftPoint, rightPoint) => leftPoint.sequence - rightPoint.sequence,
+    );
+
+    // For every coordinate, except the last one, add a space after it to ensure a space separated
+    // coordinate string in the form "x,y x,y x,y ..."
+    return orderedPoints.map((point) => `${point.percentageX},${point.percentageY}`).join(' ');
   }
 }

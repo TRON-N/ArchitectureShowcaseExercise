@@ -1,6 +1,6 @@
 .floor-plan {
   position: relative;
-  display: inline-block;
+  display: block;
   width: 100%;
 }
 
@@ -10,15 +10,53 @@
   height: auto;
 }
 
-.floor-plan svg{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    // pointer-events: none;
+.floor-plan svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.floor-plan polygon{
-    fill: red;
-    opacity: .5;
+.floor-plan polygon {
+  fill: color-mix(in srgb, var(--bs-primary) 12%, transparent);
+  stroke: var(--bs-primary);
+  stroke-width: 0.4;
+  stroke-dasharray: 1.2 0.8;
+  stroke-linejoin: round;
+  cursor: pointer;
+  filter: drop-shadow(0 0 0.35px rgba(0, 0, 0, 0.35));
+  transition:
+    fill 0.15s ease,
+    stroke-width 0.15s ease,
+    opacity 0.15s ease;
+  animation: hotspot-pulse 2s ease-in-out infinite;
+}
+.floor-plan polygon:hover,
+.floor-plan polygon:focus-visible {
+  fill: color-mix(in srgb, var(--bs-primary) 28%, transparent);
+  stroke-width: 0.55;
+  outline: none;
+  animation: none; /* stop pulsing while interacting */
+}
+.floor-plan polygon.selected {
+  fill: color-mix(in srgb, var(--bs-primary) 35%, transparent);
+  stroke-dasharray: none;
+  stroke-width: 0.55;
+  animation: none; /* selected room stays calm */
+}
+@keyframes hotspot-pulse {
+  0%,
+  100% {
+    fill: color-mix(in srgb, var(--bs-primary) 10%, transparent);
+    stroke-opacity: 0.1;
+  }
+  50% {
+    fill: color-mix(in srgb, var(--bs-primary) 22%, transparent);
+    stroke-opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floor-plan polygon {
+    animation: none;
+  }
 }
